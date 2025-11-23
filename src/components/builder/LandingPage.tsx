@@ -6,9 +6,10 @@ import { MOCK_PHOTOS } from '../../constants'
 
 interface LandingPageProps {
   onStart: () => void
+  onViewChange?: (view: 'pricing') => void
 }
 
-export default function LandingPage({ onStart }: LandingPageProps) {
+export default function LandingPage({ onStart, onViewChange }: LandingPageProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   return (
@@ -20,7 +21,13 @@ export default function LandingPage({ onStart }: LandingPageProps) {
         </div>
         <div className="hidden md:flex gap-8 text-sm text-gray-300 font-medium">
           <a href="#" className="hover:text-white transition">How it works</a>
-          <a href="#" className="hover:text-white transition">Pricing</a>
+          <button
+            type="button"
+            onClick={() => onViewChange?.('pricing')}
+            className="hover:text-white transition focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-[#0B1120] rounded"
+          >
+            Pricing
+          </button>
           <a href="#" className="hover:text-white transition">FAQ</a>
         </div>
         <div className="flex gap-4 items-center">
@@ -41,7 +48,16 @@ export default function LandingPage({ onStart }: LandingPageProps) {
         <div className="md:hidden bg-[#0f1629] border-t border-gray-800 px-6 py-4">
           <div className="flex flex-col gap-4">
             <a href="#" className="text-gray-300 hover:text-white transition">How it works</a>
-            <a href="#" className="text-gray-300 hover:text-white transition">Pricing</a>
+            <button
+              type="button"
+              onClick={() => {
+                onViewChange?.('pricing')
+                setMobileMenuOpen(false)
+              }}
+              className="text-left text-gray-300 hover:text-white transition focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-inset rounded"
+            >
+              Pricing
+            </button>
             <a href="#" className="text-gray-300 hover:text-white transition">FAQ</a>
           </div>
         </div>

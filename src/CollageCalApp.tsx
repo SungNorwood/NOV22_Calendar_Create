@@ -2,14 +2,17 @@ import { useState } from 'react'
 import type { Photo, CalendarEvent, Theme, LayoutSettings } from './types'
 import { THEMES, MOCK_PHOTOS } from './constants'
 import LandingPage from './components/builder/LandingPage'
+import PricingPage from './components/PricingPage'
 import BuilderShell from './components/builder/BuilderShell'
 import Step1Upload from './components/builder/Step1Upload'
 import Step2Design from './components/builder/Step2Design'
 import Step3Dates from './components/builder/Step3Dates'
 import Step4Review from './components/builder/Step4Review'
 
+type View = 'landing' | 'builder' | 'pricing'
+
 export default function CollageCalApp() {
-  const [view, setView] = useState<'landing' | 'builder'>('landing')
+  const [view, setView] = useState<View>('landing')
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1)
   const [uploadedPhotos, setUploadedPhotos] = useState<Photo[]>([])
   const [events, setEvents] = useState<CalendarEvent[]>([])
@@ -31,6 +34,7 @@ export default function CollageCalApp() {
 
   // Handlers
   const handleStart = () => setView('builder')
+  const handleViewChange = (newView: View) => setView(newView)
   
   const handleUpload = () => {
     // Simulating batch upload
@@ -60,7 +64,11 @@ export default function CollageCalApp() {
   }
 
   if (view === 'landing') {
-    return <LandingPage onStart={handleStart} />
+    return <LandingPage onStart={handleStart} onViewChange={handleViewChange} />
+  }
+
+  if (view === 'pricing') {
+    return <PricingPage onStart={handleStart} onViewChange={handleViewChange} />
   }
 
   return (
